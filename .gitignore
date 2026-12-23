@@ -9,6 +9,7 @@ node_modules/
 /output/
 /launcher/DesktopBridge.exe
 /launcher/codex-bridge-build-*/
+/verification/run-*/
 /launcher/*_20??????.json
 /verification/*_20??????.json
 /Codex_*_20??????.md
@@ -19,6 +20,9 @@ node_modules/
 .env.*
 !.env.example
 .codex/
+.codex-global-state.json
+auth.json
+ws-token
 *.local.json
 *.pem
 *.key
