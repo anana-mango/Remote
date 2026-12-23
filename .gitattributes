@@ -1,0 +1,11 @@
+* text=auto
+*.cmd text eol=crlf
+*.py text eol=lf
+*.cs text eol=crlf
+*.js text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.md text eol=lf
+*.png binary
+# Keep upstream library and license bytes identical to vendor/versions.json.
+mobile/vendor/** -text !eol

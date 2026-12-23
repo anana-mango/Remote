@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Codex · 연결 검증</title>
+<style>
+*{box-sizing:border-box}body{background:#edf3f2;color:#163940;margin:0;font:15px/1.6 'Malgun Gothic',sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{margin:auto;max-width:690px;padding:16px}header{background:#113940;color:white;padding:15px 20px}
+h1{font-size:19px;margin:0}header span{font-size:12px;color:#a6dfcf}
+section{background:white;padding:16px;border-radius:14px;margin:12px 0}p{margin:7px 0;white-space:pre-wrap}
+#status{font-size:13px;font-weight:bold;color:#105e55}button,textarea{border:1px solid #b8ceca;border-radius:9px;padding:10px 12px;font:inherit}
+textarea{display:block;width:100%;font-size:16px;resize:vertical;margin-bottom:4px}
+button{background:#086b5d;color:white;margin:6px 5px 0 0;min-height:44px}button:disabled{background:#617773}
+#deny{color:#8a3e20;background:white}#request{border:1px solid #ecc895}#error{color:#922d18}
+</style></head><body>
+<header><h1>Codex · 연결 검증</h1><span id="mode">연결 대기</span></header>
+<main><div id="status" role="status">연결 확인 중</div>
+<section><strong>진행 내용</strong><p id="feed" aria-live="polite"></p></section>
+<section id="request" hidden><strong id="kind"></strong><p id="detail"></p><div id="choices"></div></section>
+<section id="composer" hidden><textarea id="message" placeholder="진행 중인 작업에 추가 지시" rows="2"></textarea><button id="steer">지금 반영</button></section>
+<p id="error" role="alert"></p></main>
+<script>
+const get=id=>document.getElementById(id);
+const ws=new WebSocket('ws://'+location.host+'/live');
+ws.onopen=()=>{ws.send(window.launchKey);delete window.launchKey};
+ws.onclose=()=>{get('status').textContent='연결 끊김';get('composer').hidden=get('request').hidden=true};
+const submit=obj=>ws.send(JSON.stringify(obj));
+ws.onmessage=e=>{
+ const s=JSON.parse(e.data);
+ if(s.blocked){get('error').textContent='허용되지 않은 작업';return}
+ get('mode').textContent=s.readonly?'기존 PC 대화 · 읽기 전용':'격리한 테스트 대화 · 로컬 모의 모델';
+ get('feed').textContent=s.text;get('status').textContent=s.status;
+ get('composer').hidden=s.readonly||!s.active;
+ get('steer').disabled=!s.active||s.sending;
+ get('steer').onclick=()=>{
+  const text=get('message').value.trim();
+  if(text){get('steer').disabled=true;submit({op:'steer',turn:s.turn,text});get('message').value=''}
+ };
+ const r=s.request;get('choices').replaceChildren();get('request').hidden=!r;
+ if(r){
+  get('kind').textContent=r.label;get('detail').textContent=r.detail;
+  r.options.forEach((option,i)=>{
+   const b=document.createElement('button');b.textContent=option;b.id=i?'deny':'accept';
+   b.onclick=()=>{get('choices').querySelectorAll('button').forEach(x=>x.disabled=true);
+    submit({op:'answer',nonce:r.nonce,index:i})};
+   get('choices').append(b)
+  })
+ }
+ get('error').textContent=s.error||'';
+};
+</script></body></html>

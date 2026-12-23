@@ -1,0 +1,62 @@
+# Machine-specific dependencies and virtual environments
+/.mobile-deps/
+.venv/
+venv/
+node_modules/
+
+# Live launcher state, generated bridge and local verification evidence
+/launcher_state/
+/output/
+/launcher/DesktopBridge.exe
+/launcher/codex-bridge-build-*/
+/launcher/*_20??????.json
+/verification/*_20??????.json
+/Codex_*_20??????.md
+/Codex_*_20??????.html
+
+# Local settings, credentials, pairing material and databases
+.env
+.env.*
+!.env.example
+.codex/
+*.local.json
+*.pem
+*.key
+*.crt
+*.cer
+*.pfx
+*.p12
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+*.db
+*.db-*
+
+# Test, build and diagnostic files
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.playwright-cli/
+playwright-report/
+test-results/
+/build/
+/dist/
+*.log
+*.tmp
+*.dmp
+*.dump
+*.bak
+*.zip
+
+# Editor and OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini

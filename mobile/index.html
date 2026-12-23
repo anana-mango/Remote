@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#102e36">
+<title>Codex · 모바일</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="stylesheet" href="/app.css">
+<link rel="stylesheet" href="/reader.css">
+<script src="/vendor/marked.js" defer></script>
+<script src="/vendor/katex.js" defer></script>
+<script src="/vendor/highlight.js" defer></script>
+<script src="/reader.js" defer></script>
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header>
+  <img src="/icon.png" alt="" width="34" height="34"><b>Codex</b><small>모바일</small>
+  <span id="signal" role="status">미연결</span>
+  <button id="alerts" hidden>알림 켜기</button>
+</header>
+<main>
+  <section id="pair">
+    <p class="cap">기기 연결</p><h1>내 PC에 연결하기</h1>
+    <p>PC의 모바일 연결 창에서 12자리 코드를 확인하세요. 5분 안에 한 번만 쓸 수 있습니다.</p>
+    <label for="code">연결 코드</label>
+    <input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="16" placeholder="0000 0000 0000">
+    <button id="join" class="primary">연결</button>
+    <div id="toast" role="alert" hidden></div>
+    <p class="hint">iPhone은 Safari 공유 메뉴에서 홈 화면에 추가한 뒤 아이콘으로 열어 연결하세요. 연결 후 알림을 켤 수 있습니다.</p>
+  </section>
+  <section id="desk" hidden>
+    <div id="bar">
+      <button id="toggleTools" type="button" aria-controls="sessionTools" aria-expanded="true">
+        <span id="progress" role="status"></span>
+        <span id="toolCue" hidden><span id="toolAction"></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </span>
+      </button>
+      <button id="latest" hidden>↓ 최신 대화</button>
+      <button id="browse" aria-haspopup="dialog">전체 목록</button>
+    </div>
+    <nav id="sessionTools" aria-label="작업 선택">
+      <label><span>프로젝트</span><select id="project" aria-label="프로젝트"></select></label>
+      <button id="refresh" aria-label="세션 새로고침" title="세션 새로고침">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v6h-6M20 11a8 8 0 1 0-2 7"/></svg>
+      </button>
+      <button id="new">＋ 새 세션</button>
+      <label><span>세션</span><select id="session" aria-label="세션"></select></label>
+      <button id="open" class="primary">열기</button>
+      <button id="modelInfo" aria-haspopup="dialog" hidden>
+        <span id="modelSource"></span><strong id="modelLabel"></strong>
+        <span id="effortLabel"></span><span aria-hidden="true">›</span>
+      </button>
+    </nav>
+    <div id="chat">
+      <div id="feed" role="log" aria-label="최근 대화" tabindex="0"></div>
+    </div>
+    <div id="notice"></div>
+    <section id="ask" aria-labelledby="label" hidden>
+      <div id="requestNotice"></div>
+      <strong id="label"></strong>
+      <div id="detail" tabindex="0"></div>
+      <div id="choices"></div>
+    </section>
+    <section id="composer" aria-label="지시 작성" hidden>
+      <div id="preview" hidden>
+        <span id="size" role="status"></span>
+        <div id="photos" aria-label="첨부 사진" role="group"></div>
+      </div>
+      <div class="row">
+        <input id="file" type="file" accept="image/*" multiple hidden>
+        <button id="attach" aria-label="사진 첨부" title="사진 첨부">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="m4 18 5-4 3 2 4-5 5 6"/></svg>
+        </button>
+        <textarea id="text" maxlength="8000" rows="1" aria-label="메시지" placeholder="명령을 입력하세요"></textarea>
+        <button id="send" class="primary">보내기</button>
+      </div>
+    </section>
+    <footer><span id="hint">PC에서 허용한 프로젝트 · 최근 대화</span><button id="leave">이 기기 해제</button></footer>
+  </section>
+</main>
+<dialog id="modelDialog" aria-labelledby="modelHeading">
+  <div class="row"><h2 id="modelHeading">세션 모델</h2><button id="closeModel">닫기</button></div>
+  <div id="modelThread"></div>
+  <dl id="modelDetails"></dl>
+  <p id="modelHelp"></p>
+  <section id="modelPicker" hidden>
+    <button id="loadModels">모델 및 추론 강도 선택</button>
+    <div id="modelFields" hidden>
+      <label for="modelSelect">모델</label>
+      <select id="modelSelect"></select>
+      <label for="effortSelect">추론 강도</label>
+      <select id="effortSelect"></select>
+      <p>다음 메시지를 보낼 때 적용되며 이후에도 이 세션의 기본 설정으로 유지됩니다.</p>
+      <div class="row">
+        <button id="inheritModel">선택 취소</button>
+        <button id="stageModel" class="primary">다음 지시에 적용</button>
+      </div>
+    </div>
+  </section>
+</dialog>
+<dialog id="mediaView" aria-labelledby="mediaTitle">
+  <div class="row"><h2 id="mediaTitle">자료 보기</h2><button id="closeMedia">닫기</button></div>
+  <div id="mediaTools"></div>
+  <div id="mediaBody" tabindex="0" role="region" aria-label="자료 내용"></div>
+</dialog>
+<dialog id="catalog" aria-labelledby="catalogTitle">
+  <div class="row"><h2 id="catalogTitle">프로젝트와 세션</h2><button id="closeCatalog">닫기</button></div>
+  <div id="entries"></div>
+  <div class="row" id="tools"><button id="reloadList">새로고침</button><button id="unlink">이 기기 해제</button></div>
+</dialog>
+</body>
+</html>
